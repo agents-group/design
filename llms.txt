@@ -1,0 +1,122 @@
+# dapeng.uno Design System (llms.txt)
+
+> Personal Design System & Engineering Specification for all `*.dapeng.uno` tools
+> (Notes, Kanban, AI Tools, Web Mini-Games).
+> Base Component Library: **shadcn/ui** + **Tailwind CSS**.
+> Visual DNA: Swiss-minimalist specimen lab — 1px hairlines, monospace-first UI rhythm, restrained motion, zero flashy gradients.
+
+---
+
+## 1. Tech Stack & Inheritance Rule
+
+- **Always inherit `shadcn/ui` primitives** (`Button`, `Dialog`, `Command`, `Tabs`, `Input`, `Badge`, `Card`, `Tooltip`, etc.). Do NOT rebuild accessible primitives from scratch.
+- **Override `shadcn/ui` via CSS variables** in `globals.css` (see Section 2 or fetch `/tokens.css`).
+- **Styling discipline**:
+  - Replace heavy drop shadows with `1px` hairlines (`border` or `inset 0 0 0 1px var(--border)`).
+  - Keep border radius tight and consistent: `6px` (`0.375rem`) for controls, `8px` (`0.5rem`) for cards/stages, `10px` for dialogs.
+  - Prefer `font-mono` (`JetBrains Mono`, `ui-monospace`, `PingFang SC`, `Microsoft YaHei`) for navigation, IDs, metadata, badges, timestamps, and keyboard shortcuts.
+
+---
+
+## 2. shadcn/ui Theme Tokens (`globals.css` / `/tokens.css`)
+
+Drop these variables into your project's `globals.css` so all `shadcn/ui` components automatically match `dapeng.uno`:
+
+```css
+:root {
+  /* Core dapeng.uno + shadcn/ui mapping (Light) */
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #f6f6f6;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;              /* Optional Accent: Signal #ff4f00 | Blueprint #2563eb */
+  --primary-foreground: #ffffff;
+  --secondary: #efefef;
+  --secondary-foreground: #111111;
+  --muted: #f2f2f2;
+  --muted-foreground: #6b6b6b;
+  --accent: #efefef;
+  --accent-foreground: #111111;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #eaeaea;
+  --input: #d4d4d4;
+  --ring: #111111;
+  --radius: 0.5rem;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  /* Core dapeng.uno + shadcn/ui mapping (Dark) */
+  --background: #111111;
+  --foreground: #ffffff;
+  --card: #171717;
+  --card-foreground: #ffffff;
+  --popover: #171717;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;              /* Optional Accent: Signal #ff5e1a | Blueprint #3b82f6 */
+  --primary-foreground: #111111;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #ffffff;
+  --muted: #1b1b1b;
+  --muted-foreground: #8a8a8a;
+  --accent: #262626;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #242424;
+  --input: #363636;
+  --ring: #ffffff;
+}
+```
+
+---
+
+## 3. Official Brand Identity (`D·1` Seal Logo — `/logo.svg`)
+
+Every `dapeng.uno` tool uses the **D·1 Seal** (`24×24` grid, outer rounded rect `rx="5.5"`, left vertical bar `1` in accent/primary color, right geometric `D` arc in `currentColor`):
+
+```svg
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect class="d1-frame" x="2" y="2" width="20" height="20" rx="5.5" stroke="currentColor" stroke-width="1.8"/>
+  <rect class="d1-bar" x="7" y="6.5" width="3" height="11" rx="1.2" fill="var(--primary, currentColor)"/>
+  <path class="d1-arc" d="M12.2 6.5H13.2C16.2 6.5 18 8.7 18 12C18 15.3 16.2 17.5 13.2 17.5H12.2V14.8H13.1C14.5 14.8 15.3 13.7 15.3 12C15.3 10.3 14.5 9.2 13.1 9.2H12.2V6.5Z" fill="currentColor"/>
+</svg>
+```
+
+### Site Shell Convention (Header & Footer)
+- **Container**: `width: min(1200px, calc(100% - 96px))` (`calc(100% - 32px)` on mobile).
+- **Header (`min-height: 72px–92px`, `border-bottom: 1px solid var(--border)`)**:
+  - Left: `[D·1 SVG] dapeng.uno | <tool-name>` (e.g., `dapeng.uno | notes`, `dapeng.uno | ai`).
+  - Right: Minimal mono nav links (`12px`, active item marked with a `5px` dot) + Light/Dark pill toggle.
+- **No bloated marketing hero**: Open directly into the workspace or hairline-bounded filter/search toolbar.
+- **Footer**: `border-top: 1px solid var(--border)`, `10px` mono text, left `dapeng.uno · <tool>`, right utility links.
+
+---
+
+## 4. Motion & Animation System
+
+- **Brand Easing**: `cubic-bezier(0.22, 1, 0.36, 1)` (`--ease-brand`).
+- **M01 · D·1 Stroke Draw Splash**: Outer `.d1-frame` draws (`stroke-dasharray: 76`, `650ms`) → `.d1-bar` rises (`+280ms`) → `.d1-arc` slides in (`+420ms`). Total splash <= `1.2s`.
+- **M02 · 5-Bar Shutter Reveal**: 5 equal vertical bars `scaleY(1 -> 0)` from top with `50ms` stagger (`720ms`).
+- **M03 · Stagger Cascade**: List/card items enter with `translateY(12px) -> 0`, `opacity: 0 -> 1`, `450ms`, `45ms` stagger per item.
+- **M04 · Tactile & Micro-Motion**:
+  - Primary buttons press down `1px` on `:active`.
+  - Hover arrows (`↗`) glide `translate(2px, -2px)` over `300ms`.
+  - Always honor `@media (prefers-reduced-motion: reduce)`.
+
+---
+
+## 5. Product-Specific Constraints
+
+1. **Notes / Memos (`notes.dapeng.uno`)**:
+   - Reading column `max-width: 68ch`, `14px–15px` body, `1.7` line-height, calm `--background` surface, minimal checklist with strikethrough done state.
+2. **Kanban (`board.dapeng.uno`)**:
+   - Columns on `--card` with `1px` border. Cards show ONLY: status dot + `#ID` + single-line title (max 1–2 subtle badges).
+3. **AI Tools (`ai.dapeng.uno`)**:
+   - NO purple-blue neon gradients or glowing orbs.
+   - Use monospace role headers (`ASSISTANT · STREAMING`), crisp block cursor (`▍`), and separated code blocks with one-click copy.
+4. **Web Mini-Games (`play.dapeng.uno`)**:
+   - Dark stage (`#141414` / `#0a0a0a`) with hairline frame, monospace HUD (`SCORE` / `COMBO` / `TIME`), crisp tactile button feedback.

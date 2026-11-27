@@ -1,0 +1,93 @@
+/* =====================================================================
+   dapeng.uno | tokens.css — shadcn/ui Compatible Theme & Motion Tokens
+   Drop into your Next.js / Vite + Tailwind + shadcn/ui globals.css
+   ===================================================================== */
+
+:root {
+  /* --- shadcn/ui Semantic Variables (Light / Pure Mono Default) --- */
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #f6f6f6;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #efefef;
+  --secondary-foreground: #111111;
+  --muted: #f2f2f2;
+  --muted-foreground: #6b6b6b;
+  --accent: #efefef;
+  --accent-foreground: #111111;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #eaeaea;
+  --input: #d4d4d4;
+  --ring: #111111;
+  --radius: 0.5rem;
+
+  /* --- dapeng.uno Extensions --- */
+  --dapeng-signal: #ff4f00;
+  --dapeng-blueprint: #2563eb;
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "PingFang SC", "Microsoft YaHei", monospace;
+}
+
+.dark {
+  /* --- shadcn/ui Semantic Variables (Dark) --- */
+  --background: #111111;
+  --foreground: #ffffff;
+  --card: #171717;
+  --card-foreground: #ffffff;
+  --popover: #171717;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #111111;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #ffffff;
+  --muted: #1b1b1b;
+  --muted-foreground: #8a8a8a;
+  --accent: #262626;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #242424;
+  --input: #363636;
+  --ring: #ffffff;
+}
+
+/* Optional Flavor Overrides: add .theme-signal or .theme-blueprint on <html> */
+.theme-signal { --primary: #ff4f00; --primary-foreground: #ffffff; --ring: #ff4f00; }
+.theme-blueprint { --primary: #2563eb; --primary-foreground: #ffffff; --ring: #2563eb; }
+
+/* --- dapeng.uno Motion Keyframes (M01 - M03) --- */
+@keyframes dapengCardEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dapengD1Stroke {
+  from { stroke-dashoffset: 76; opacity: 0.2; }
+  to   { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes dapengD1Bar {
+  from { transform: translateY(8px) scaleY(0.2); opacity: 0; }
+  to   { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+@keyframes dapengD1Arc {
+  from { transform: translateX(-6px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.dapeng-enter {
+  animation: dapengCardEnter 0.45s var(--ease-brand) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

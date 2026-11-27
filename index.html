@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-variant="mono" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dapeng.uno | design — 个人设计规范实验室</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="dapeng.uno Design System for LLMs" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="lab-site">
+    <!-- 顶部栏：复刻 lab.liuovo.com 极简秩序 -->
+    <header class="lab-header">
+      <div class="lab-header-left">
+        <a class="lab-wordmark" href="#top" id="brand-wordmark" aria-label="dapeng.uno design">
+          <span class="brand-mark" id="header-logo-mark" aria-hidden="true"></span>
+          <span class="brand-domain">dapeng.uno</span>
+          <span class="wordmark-sep" aria-hidden="true"></span>
+          <span class="brand-sub">design</span>
+        </a>
+      </div>
+
+      <div class="lab-header-right">
+        <!-- 主题变体切换 -->
+        <nav class="variant-nav" aria-label="配色变体">
+          <button class="variant-link active" data-variant-btn="mono" type="button">
+            <span>黑白</span>
+          </button>
+          <button class="variant-link" data-variant-btn="signal" type="button">
+            <span>信号</span>
+          </button>
+          <button class="variant-link" data-variant-btn="blueprint" type="button">
+            <span>蓝图</span>
+          </button>
+        </nav>
+
+        <!-- 浅色/深色药丸切换器 -->
+        <div class="mode-switch" role="radiogroup" aria-label="明暗模式">
+          <span class="mode-thumb" aria-hidden="true"></span>
+          <button class="mode-btn active" data-mode-btn="light" role="radio" aria-checked="true" title="浅色模式" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+          <button class="mode-btn" data-mode-btn="dark" role="radio" aria-checked="false" title="深色模式" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 过滤与搜索栏 -->
+    <section class="lab-controls" aria-label="规范筛选与搜索">
+      <div class="lab-filters" role="tablist">
+        <button class="filter-btn active" data-filter="all" type="button">
+          全部规范 <span class="filter-count" id="cnt-all">14</span>
+        </button>
+        <span class="filter-sep" aria-hidden="true"></span>
+        <button class="filter-btn" data-filter="foundation" type="button">
+          基础 <span class="filter-count">4</span>
+        </button>
+        <button class="filter-btn" data-filter="motion" type="button">
+          动效 <span class="filter-count">4</span>
+        </button>
+        <button class="filter-btn" data-filter="component" type="button">
+          组件 <span class="filter-count">2</span>
+        </button>
+        <button class="filter-btn" data-filter="pattern" type="button">
+          工具模式 <span class="filter-count">3</span>
+        </button>
+        <button class="filter-btn" data-filter="game" type="button">
+          小游戏 <span class="filter-count">1</span>
+        </button>
+      </div>
+
+      <label class="lab-search">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="search-input" type="search" placeholder="搜索规范、编号或场景" aria-label="搜索规范名称、编号或场景" />
+      </label>
+    </section>
+
+    <!-- 3 列 8:5 标本画廊网格 -->
+    <main class="lab-main">
+      <div class="lab-grid" id="lab-grid">
+        <!-- JS 动态渲染 9 张高质感 8:5 标本卡片 -->
+      </div>
+      <div class="lab-empty hidden" id="lab-empty">
+        未找到匹配的规范标本，请尝试其他关键词。
+      </div>
+    </main>
+
+    <!-- 极简页脚 -->
+    <footer class="lab-footer">
+      <div class="footer-left">dapeng.uno design</div>
+      <div class="footer-right">
+        <button class="footer-link" id="copy-ai-prompt-btn" type="button">复制 AI 引导</button>
+        <a class="footer-link" href="./llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>
+        <a class="footer-link" href="./tokens.css" target="_blank" rel="noopener">tokens.css ↗</a>
+        <a class="footer-link" href="./logo.svg" target="_blank" rel="noopener">logo.svg ↗</a>
+        <button class="footer-link" id="open-llms-btn" type="button">规范预览</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 标本交互实验弹窗（点击任意卡片打开完整交互 + 约束规范） -->
+  <div class="modal-backdrop hidden" id="specimen-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <span class="modal-id" id="modal-id">F01</span>
+          <h2 class="modal-title" id="modal-title">标本标题</h2>
+          <span class="modal-sub" id="modal-sub">Foundations / Spec</span>
+        </div>
+        <button class="modal-close" id="modal-close" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- 动态交互实验区 -->
+      </div>
+
+      <div class="modal-foot">
+        <span class="modal-rule-hint" id="modal-rule-hint">约束规则已同步至当前版本</span>
+        <button class="action-btn" id="modal-copy-btn" type="button">复制本条 AI 约束</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏开屏入场预览层（供 M01/M02 实机体验） -->
+  <div class="splash-overlay hidden" id="splash-overlay" aria-hidden="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
