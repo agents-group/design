@@ -1,0 +1,43 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Check & Build Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run syntax check
+        run: npm run check
+
+      - name: Build static bundle
+        run: npm run build
+
+      - name: Verify dist output
+        run: |
+          test -f dist/index.html
+          test -f dist/styles.css
+          test -f dist/app.js
+          test -f dist/llms.txt
+          test -f dist/tokens.css
+          test -f dist/logo.svg
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: design-dapeng-dist
+          path: dist/
+          retention-days: 14
